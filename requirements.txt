@@ -1,0 +1,20 @@
+# TOUCH 运行/打包依赖 (Raspberry Pi OS / Debian, ARM aarch64)
+# 在树莓派上用:  pip3 install -r requirements.txt
+# 注意: 以下包都需 ARM 架构原生构建, 必须在树莓派(或 ARM 环境)上安装, 不能从 x86_64 机器拷贝二进制。
+
+# GUI (PyQt5 在 Pi OS 上用 apt 装更稳: sudo apt install python3-pyqt5)
+PyQt5>=5.14
+
+# HID 通讯 (hidapi 的 Python 绑定; 底层需要 libhidapi 与 libusb)
+hidapi>=0.14
+
+# Linux 虚拟输入设备 (鼠标/键盘模拟, 需要 /dev/uinput)
+evdev>=1.6
+
+# 注意: 已移除固件升级功能, 不再依赖 pywinusb / pyserial。
+
+# 打包用 (在树莓派上执行 pyinstaller 生成本地 ARM 可执行文件)
+pyinstaller>=5.0
+
+# 图标生成(可选)
+# pillow
